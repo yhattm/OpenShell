@@ -14,7 +14,9 @@ Each sandbox workload has two trust levels:
 | Agent child | Runs as an unprivileged user with filesystem, process, and network restrictions applied. |
 
 The supervisor keeps enough privilege to manage the sandbox, but the agent child
-loses that privilege before user code runs.
+loses that privilege before user code runs. On Linux, child setup also removes
+the capability bounding set before executing the workload or SSH shell so later
+execs cannot regain container-granted capabilities.
 
 ## Startup Flow
 
